@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acrobacia - Escala Dezembro 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --forest-dark: #1e3524;
+            --forest-green: #2d5a3c;
+            --moss-green: #4a7c59;
+            --earth-brown: #5c3d28;
+            --warm-brown: #7a5236;
+            --leaf-accent: #c8a96e;
+            --bg-color: #f3efe6;
+            --bg-edge: #dfd6c3;
+            --text-dark: #26201a;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(var(--bg-color) 40%, var(--bg-edge) 100%);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-green) 100%);
+            border-bottom: 8px solid var(--earth-brown);
+            box-shadow: 0 4px 12px rgba(30, 53, 36, 0.25);
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #f7f3e8;
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.45);
+        }
+
+        .header-subtitle {
+            color: var(--leaf-accent);
+            font-weight: 600;
+            margin-top: 10px;
+            font-size: 1.05em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            color: var(--earth-brown);
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .section-info {
+            text-align: center;
+            color: #4f463c;
+            font-size: 0.95em;
+            margin-bottom: 35px;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: #fffdf9;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(38, 32, 26, 0.1);
+            border: 2px solid var(--moss-green);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(30, 53, 36, 0.18);
+        }
+
+        .card-header {
+            background-color: var(--forest-green);
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--earth-brown);
+        }
+
+        .card-header h3 {
+            margin: 0;
+            font-size: 1.5em;
+            line-height: 1.1;
+        }
+
+        .sub-date {
+            display: block;
+            font-size: 0.85em;
+            opacity: 0.92;
+            margin-top: 3px;
+            font-weight: 600;
+            color: #e4eedf;
+        }
+
+        .badge {
+            background-color: var(--earth-brown);
+            color: #f7f3e8;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 0.84em;
+            font-weight: bold;
+            white-space: nowrap;
+            border: 1px solid var(--leaf-accent);
+        }
+
+        .group-title {
+            background-color: #ebe4d5;
+            color: var(--earth-brown);
+            font-weight: 700;
+            font-size: 0.84em;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 7px 20px;
+            border-top: 1px solid #d9ceb8;
+            border-bottom: 1px solid #d9ceb8;
+        }
+
+        .kids-divider {
+            background: linear-gradient(135deg, var(--earth-brown) 0%, var(--warm-brown) 100%);
+            color: #f7f3e8;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.92em;
+            letter-spacing: 0.8px;
+            text-align: center;
+            padding: 9px 20px;
+            border-top: 3px solid var(--forest-green);
+            border-bottom: 2px solid var(--leaf-accent);
+        }
+
+        .kids-session-label {
+            background-color: #dce6d8;
+            color: var(--forest-dark);
+            font-weight: 700;
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 5px 20px;
+            border-top: 1px solid #c3d3be;
+            border-bottom: 1px solid #c3d3be;
+        }
+
+        .kids-group {
+            background-color: #f2ece0;
+            font-size: 0.8em;
+            padding: 6px 20px;
+        }
+
+        .person-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .person-list li {
+            padding: 9px 20px;
+            border-bottom: 1px solid #efe9dc;
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+        }
+
+        .kids-list li {
+            padding: 7px 20px;
+            font-size: 0.91em;
+            background-color: #fcfaf4;
+        }
+
+        .person-list li:last-child {
+            border-bottom: none;
+        }
+
+        .person-list li::before {
+            content: "";
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--moss-green);
+            margin-right: 11px;
+            flex-shrink: 0;
+        }
+
+        .kids-list li::before {
+            background-color: var(--warm-brown);
+        }
+
+        .person-list li.empty-item {
+            color: #8c8275;
+            font-style: italic;
+        }
+
+        .person-list li.empty-item::before {
+            background-color: #c2b8aa;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--forest-dark);
+            border-top: 4px solid var(--earth-brown);
+            color: #e4eedf;
+            margin-top: 50px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Acrobacia - Escala Dezembro 2026</h1>
+        <p class="header-subtitle">11/12 a 27/12 (Exceto 24/12) &bull; Semana: 20h &bull; Finais de Semana: 17h e 20h</p>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">Escala de Apresentações</h2>
+        <p class="section-info">Geral: 4 Macacos &bull; 4 Onças (máx. 2H e 2M) &bull; 2 Tatus &bull; 2 Sapos &nbsp;|&nbsp; Kids: até 4 Macacos &bull; até 2 Onças &bull; 3 a 4 Sapos</p>
+        
+        <div class="schedule-grid">
+            
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>11/12</h3>
+                        <span class="sub-date">Sexta-feira &bull; 20h</span>
+                    </div>
+                    <span class="badge">11 + 9 Kids</span>
+                </div>
+                <div class="card-body">
+                    <div class="group-title">Macacos (4)</div>
+                    <ul class="person-list">
+                        <li>Miguel</li><li>Ícaro Mateus</li><li>Rogério</li><li>Yan</li>
+                    </ul>
+                    <div class="group-title">Onças (3)</div>
+                    <ul class="person-list">
+                        <li>Hélio</li><li>Fernando</li><li>Flávia</li>
+                    </ul>
+                    <div class="group-title">Tatus (2)</div>
+                    <ul class="person-list">
+                        <li>Marcelo</li><li>Rafael</li>
+                    </ul>
+                    <div class="group-title">Sapos (2)</div>
+                    <ul class="person-list">
+                        <li>Josué Calebe</li><li>Roger</li>
+                    </ul>
+
+                    <div class="kids-divider">Kids / Infantil</div>
+                    
+                    
+                    <div class="group-title kids-group">Macacos (3)</div>
+                    <ul class="person-list kids-list">
+                        <li>Arthur</li><li>Charles</li><li>Uriel</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (2)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li><li>Ana Julia</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Isaque</li><li>Jheovana</li><li>Gabriel</li><li>Antonella</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>12/12</h3>
+                        <span class="sub-date">Sábado &bull; 17h e 20h</span>
+                    </div>
+                    <span class="badge">12 + 8/6 Kids</span>
+                </div>
+                <div class="card-body">
+                    <div class="group-title">Macacos (4)</div>
+                    <ul class="person-list">
+                        <li>Jefferson</li><li>Fabio (Jamal)</li><li>Isaac</li><li>Arthur Cavalcante</li>
+                    </ul>
+                    <div class="group-title">Onças (4)</div>
+                    <ul class="person-list">
+                        <li>Hélio</li><li>Miguel Henrique</li><li>Laura</li><li>Flávia</li>
+                    </ul>
+                    <div class="group-title">Tatus (2)</div>
+                    <ul class="person-list">
+                        <li>Arthur de Jesus</li><li>Miguel Moreira</li>
+                    </ul>
+                    <div class="group-title">Sapos (2)</div>
+                    <ul class="person-list">
+                        <li>Josué Calebe</li><li>Pedro</li>
+                    </ul>
+
+                    <div class="kids-divider">Kids / Infantil</div>
+                    
+                    <div class="kids-session-label">Sessão 17h</div>
+                    <div class="group-title kids-group">Macacos (3)</div>
+                    <ul class="person-list kids-list">
+                        <li>Murilo</li><li>Charles</li><li>Pedrinho</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (1)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Ezequiel</li><li>Miguel</li><li>Ester</li><li>Gabriel</li>
+                    </ul>
+                    <div class="kids-session-label">Sessão 20h</div>
+                    <div class="group-title kids-group">Macacos (3)</div>
+                    <ul class="person-list kids-list">
+                        <li>Murilo</li><li>Charles</li><li>Pedrinho</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (1)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (2)</div>
+                    <ul class="person-list kids-list">
+                        <li>Isaque</li><li>Wilson</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>13/12</h3>
+                        <span class="sub-date">Domingo &bull; 17h e 20h</span>
+                    </div>
+                    <span class="badge">12 + 10/9 Kids</span>
+                </div>
+                <div class="card-body">
+                    <div class="group-title">Macacos (4)</div>
+                    <ul class="person-list">
+                        <li>Miguel</li><li>Ícaro Mateus</li><li>Rogério</li><li>Yan</li>
+                    </ul>
+                    <div class="group-title">Onças (4)</div>
+                    <ul class="person-list">
+                        <li>Hélio</li><li>Melque</li><li>Laura</li><li>Flávia</li>
+                    </ul>
+                    <div class="group-title">Tatus (2)</div>
+                    <ul class="person-list">
+                        <li>Arthur de Jesus</li><li>Marcelo</li>
+                    </ul>
+                    <div class="group-title">Sapos (2)</div>
+                    <ul class="person-list">
+                        <li>Josué Calebe</li><li>Roger</li>
+                    </ul>
+
+                    <div class="kids-divider">Kids / Infantil</div>
+                    
+                    <div class="kids-session-label">Sessão 17h</div>
+                    <div class="group-title kids-group">Macacos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Arthur</li><li>Charles</li><li>Davizinho</li><li>Uriel</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (2)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li><li>Ana Julia</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Ezequiel</li><li>Miguel</li><li>Jheovana</li><li>Antonella</li>
+                    </ul>
+                    <div class="kids-session-label">Sessão 20h</div>
+                    <div class="group-title kids-group">Macacos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Murilo</li><li>Charles</li><li>Davizinho</li><li>Pedrinho</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (2)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li><li>Ana Julia</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (3)</div>
+                    <ul class="person-list kids-list">
+                        <li>Isaque</li><li>Jheovana</li><li>Wilson</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>14/12</h3>
+                        <span class="sub-date">Segunda-feira &bull; 20h</span>
+                    </div>
+                    <span class="badge">12 + 6 Kids</span>
+                </div>
+                <div class="card-body">
+                    <div class="group-title">Macacos (4)</div>
+                    <ul class="person-list">
+                        <li>Vinícius</li><li>Fabio (Jamal)</li><li>Isaac</li><li>Arthur Cavalcante</li>
+                    </ul>
+                    <div class="group-title">Onças (4)</div>
+                    <ul class="person-list">
+                        <li>Hélio</li><li>Jhonathan</li><li>Laura</li><li>Flávia</li>
+                    </ul>
+                    <div class="group-title">Tatus (2)</div>
+                    <ul class="person-list">
+                        <li>Marcelo</li><li>Rafael</li>
+                    </ul>
+                    <div class="group-title">Sapos (2)</div>
+                    <ul class="person-list">
+                        <li>Josué Calebe</li><li>Pedro</li>
+                    </ul>
+
+                    <div class="kids-divider">Kids / Infantil</div>
+                    
+                    
+                    <div class="group-title kids-group">Macacos (2)</div>
+                    <ul class="person-list kids-list">
+                        <li>Arthur</li><li>Pedrinho</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (0)</div>
+                    <ul class="person-list kids-list">
+                        <li class="empty-item">Nenhuma disponível</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Ezequiel</li><li>Miguel</li><li>Ester</li><li>Gabriel</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>15/12</h3>
+                        <span class="sub-date">Terça-feira &bull; 20h</span>
+                    </div>
+                    <span class="badge">11 + 10 Kids</span>
+                </div>
+                <div class="card-body">
+                    <div class="group-title">Macacos (4)</div>
+                    <ul class="person-list">
+                        <li>Miguel</li><li>Ícaro Mateus</li><li>Rogério</li><li>Yan</li>
+                    </ul>
+                    <div class="group-title">Onças (3)</div>
+                    <ul class="person-list">
+                        <li>Hélio</li><li>Fernando</li><li>Flávia</li>
+                    </ul>
+                    <div class="group-title">Tatus (2)</div>
+                    <ul class="person-list">
+                        <li>Arthur de Jesus</li><li>Marcelo</li>
+                    </ul>
+                    <div class="group-title">Sapos (2)</div>
+                    <ul class="person-list">
+                        <li>Josué Calebe</li><li>Roger</li>
+                    </ul>
+
+                    <div class="kids-divider">Kids / Infantil</div>
+                    
+                    
+                    <div class="group-title kids-group">Macacos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Murilo</li><li>Charles</li><li>Davizinho</li><li>Uriel</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (2)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li><li>Ana Julia</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Isaque</li><li>Jheovana</li><li>Wilson</li><li>Antonella</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>16/12</h3>
+                        <span class="sub-date">Quarta-feira &bull; 20h</span>
+                    </div>
+                    <span class="badge">12 + 8 Kids</span>
+                </div>
+                <div class="card-body">
+                    <div class="group-title">Macacos (4)</div>
+                    <ul class="person-list">
+                        <li>Vinícius</li><li>Ícaro Mateus</li><li>Isaac</li><li>Arthur Cavalcante</li>
+                    </ul>
+                    <div class="group-title">Onças (4)</div>
+                    <ul class="person-list">
+                        <li>Hélio</li><li>Miguel Henrique</li><li>Laura</li><li>Flávia</li>
+                    </ul>
+                    <div class="group-title">Tatus (2)</div>
+                    <ul class="person-list">
+                        <li>Arthur de Jesus</li><li>Miguel Moreira</li>
+                    </ul>
+                    <div class="group-title">Sapos (2)</div>
+                    <ul class="person-list">
+                        <li>Josué Calebe</li><li>Pedro</li>
+                    </ul>
+
+                    <div class="kids-divider">Kids / Infantil</div>
+                    
+                    
+                    <div class="group-title kids-group">Macacos (3)</div>
+                    <ul class="person-list kids-list">
+                        <li>Arthur</li><li>Charles</li><li>Pedrinho</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (1)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Ezequiel</li><li>Miguel</li><li>Ester</li><li>Gabriel</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>17/12</h3>
+                        <span class="sub-date">Quinta-feira &bull; 20h</span>
+                    </div>
+                    <span class="badge">11 + 10 Kids</span>
+                </div>
+                <div class="card-body">
+                    <div class="group-title">Macacos (4)</div>
+                    <ul class="person-list">
+                        <li>Miguel</li><li>Jefferson</li><li>Rogério</li><li>Isaac</li>
+                    </ul>
+                    <div class="group-title">Onças (3)</div>
+                    <ul class="person-list">
+                        <li>Hélio</li><li>Jhonathan</li><li>Flávia</li>
+                    </ul>
+                    <div class="group-title">Tatus (2)</div>
+                    <ul class="person-list">
+                        <li>Arthur de Jesus</li><li>Marcelo</li>
+                    </ul>
+                    <div class="group-title">Sapos (2)</div>
+                    <ul class="person-list">
+                        <li>Josué Calebe</li><li>Roger</li>
+                    </ul>
+
+                    <div class="kids-divider">Kids / Infantil</div>
+                    
+                    
+                    <div class="group-title kids-group">Macacos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Murilo</li><li>Charles</li><li>Davizinho</li><li>Uriel</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (2)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li><li>Ana Julia</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Isaque</li><li>Jheovana</li><li>Wilson</li><li>Antonella</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>18/12</h3>
+                        <span class="sub-date">Sexta-feira &bull; 20h</span>
+                    </div>
+                    <span class="badge">11 + 7 Kids</span>
+                </div>
+                <div class="card-body">
+                    <div class="group-title">Macacos (4)</div>
+                    <ul class="person-list">
+                        <li>Vinícius</li><li>Ícaro Mateus</li><li>Rogério</li><li>Arthur Cavalcante</li>
+                    </ul>
+                    <div class="group-title">Onças (3)</div>
+                    <ul class="person-list">
+                        <li>Hélio</li><li>Melque</li><li>Laura</li>
+                    </ul>
+                    <div class="group-title">Tatus (2)</div>
+                    <ul class="person-list">
+                        <li>Marcelo</li><li>Rafael</li>
+                    </ul>
+                    <div class="group-title">Sapos (2)</div>
+                    <ul class="person-list">
+                        <li>Pedro</li><li>Roger</li>
+                    </ul>
+
+                    <div class="kids-divider">Kids / Infantil</div>
+                    
+                    
+                    <div class="group-title kids-group">Macacos (3)</div>
+                    <ul class="person-list kids-list">
+                        <li>Arthur</li><li>Charles</li><li>Pedrinho</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (1)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (3)</div>
+                    <ul class="person-list kids-list">
+                        <li>Ezequiel</li><li>Gabriel</li><li>Antonella</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>19/12</h3>
+                        <span class="sub-date">Sábado &bull; 17h e 20h</span>
+                    </div>
+                    <span class="badge">12 + 10/9 Kids</span>
+                </div>
+                <div class="card-body">
+                    <div class="group-title">Macacos (4)</div>
+                    <ul class="person-list">
+                        <li>Miguel</li><li>Jefferson</li><li>Fabio (Jamal)</li><li>Isaac</li>
+                    </ul>
+                    <div class="group-title">Onças (4)</div>
+                    <ul class="person-list">
+                        <li>Hélio</li><li>Fernando</li><li>Laura</li><li>Flávia</li>
+                    </ul>
+                    <div class="group-title">Tatus (2)</div>
+                    <ul class="person-list">
+                        <li>Arthur de Jesus</li><li>Miguel Moreira</li>
+                    </ul>
+                    <div class="group-title">Sapos (2)</div>
+                    <ul class="person-list">
+                        <li>Pedro</li><li>Roger</li>
+                    </ul>
+
+                    <div class="kids-divider">Kids / Infantil</div>
+                    
+                    <div class="kids-session-label">Sessão 17h</div>
+                    <div class="group-title kids-group">Macacos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Murilo</li><li>Charles</li><li>Davizinho</li><li>Uriel</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (2)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li><li>Ana Julia</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Isaque</li><li>Miguel</li><li>Jheovana</li><li>Ester</li>
+                    </ul>
+                    <div class="kids-session-label">Sessão 20h</div>
+                    <div class="group-title kids-group">Macacos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Murilo</li><li>Charles</li><li>Davizinho</li><li>Pedrinho</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (2)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li><li>Ana Julia</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (3)</div>
+                    <ul class="person-list kids-list">
+                        <li>Ezequiel</li><li>Jheovana</li><li>Gabriel</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>20/12</h3>
+                        <span class="sub-date">Domingo &bull; 17h e 20h</span>
+                    </div>
+                    <span class="badge">12 + 8/6 Kids</span>
+                </div>
+                <div class="card-body">
+                    <div class="group-title">Macacos (4)</div>
+                    <ul class="person-list">
+                        <li>Vinícius</li><li>Rogério</li><li>Isaac</li><li>Arthur Cavalcante</li>
+                    </ul>
+                    <div class="group-title">Onças (4)</div>
+                    <ul class="person-list">
+                        <li>Hélio</li><li>Miguel Henrique</li><li>Laura</li><li>Flávia</li>
+                    </ul>
+                    <div class="group-title">Tatus (2)</div>
+                    <ul class="person-list">
+                        <li>Marcelo</li><li>Miguel Moreira</li>
+                    </ul>
+                    <div class="group-title">Sapos (2)</div>
+                    <ul class="person-list">
+                        <li>Pedro</li><li>Roger</li>
+                    </ul>
+
+                    <div class="kids-divider">Kids / Infantil</div>
+                    
+                    <div class="kids-session-label">Sessão 17h</div>
+                    <div class="group-title kids-group">Macacos (3)</div>
+                    <ul class="person-list kids-list">
+                        <li>Arthur</li><li>Charles</li><li>Uriel</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (1)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Isaque</li><li>Miguel</li><li>Ester</li><li>Antonella</li>
+                    </ul>
+                    <div class="kids-session-label">Sessão 20h</div>
+                    <div class="group-title kids-group">Macacos (3)</div>
+                    <ul class="person-list kids-list">
+                        <li>Murilo</li><li>Charles</li><li>Pedrinho</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (1)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (2)</div>
+                    <ul class="person-list kids-list">
+                        <li>Ezequiel</li><li>Gabriel</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>21/12</h3>
+                        <span class="sub-date">Segunda-feira &bull; 20h</span>
+                    </div>
+                    <span class="badge">12 + 10 Kids</span>
+                </div>
+                <div class="card-body">
+                    <div class="group-title">Macacos (4)</div>
+                    <ul class="person-list">
+                        <li>Miguel</li><li>Ícaro Mateus</li><li>Rogério</li><li>Isaac</li>
+                    </ul>
+                    <div class="group-title">Onças (4)</div>
+                    <ul class="person-list">
+                        <li>Hélio</li><li>Jhonathan</li><li>Laura</li><li>Flávia</li>
+                    </ul>
+                    <div class="group-title">Tatus (2)</div>
+                    <ul class="person-list">
+                        <li>Arthur de Jesus</li><li>Rafael</li>
+                    </ul>
+                    <div class="group-title">Sapos (2)</div>
+                    <ul class="person-list">
+                        <li>Pedro</li><li>Roger</li>
+                    </ul>
+
+                    <div class="kids-divider">Kids / Infantil</div>
+                    
+                    
+                    <div class="group-title kids-group">Macacos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Arthur</li><li>Charles</li><li>Davizinho</li><li>Uriel</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (2)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li><li>Ana Julia</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Miguel</li><li>Ester</li><li>Wilson</li><li>Antonella</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>22/12</h3>
+                        <span class="sub-date">Terça-feira &bull; 20h</span>
+                    </div>
+                    <span class="badge">12 + 8 Kids</span>
+                </div>
+                <div class="card-body">
+                    <div class="group-title">Macacos (4)</div>
+                    <ul class="person-list">
+                        <li>Vinícius</li><li>Jefferson</li><li>Fabio (Jamal)</li><li>Arthur Cavalcante</li>
+                    </ul>
+                    <div class="group-title">Onças (4)</div>
+                    <ul class="person-list">
+                        <li>Hélio</li><li>Melque</li><li>Laura</li><li>Flávia</li>
+                    </ul>
+                    <div class="group-title">Tatus (2)</div>
+                    <ul class="person-list">
+                        <li>Marcelo</li><li>Miguel Moreira</li>
+                    </ul>
+                    <div class="group-title">Sapos (2)</div>
+                    <ul class="person-list">
+                        <li>Pedro</li><li>Roger</li>
+                    </ul>
+
+                    <div class="kids-divider">Kids / Infantil</div>
+                    
+                    
+                    <div class="group-title kids-group">Macacos (3)</div>
+                    <ul class="person-list kids-list">
+                        <li>Arthur</li><li>Charles</li><li>Pedrinho</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (2)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li><li>Ana Julia</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (3)</div>
+                    <ul class="person-list kids-list">
+                        <li>Isaque</li><li>Wilson</li><li>Antonella</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>23/12</h3>
+                        <span class="sub-date">Quarta-feira &bull; 20h</span>
+                    </div>
+                    <span class="badge">12 + 9 Kids</span>
+                </div>
+                <div class="card-body">
+                    <div class="group-title">Macacos (4)</div>
+                    <ul class="person-list">
+                        <li>Miguel</li><li>Ícaro Mateus</li><li>Rogério</li><li>Isaac</li>
+                    </ul>
+                    <div class="group-title">Onças (4)</div>
+                    <ul class="person-list">
+                        <li>Hélio</li><li>Fernando</li><li>Laura</li><li>Flávia</li>
+                    </ul>
+                    <div class="group-title">Tatus (2)</div>
+                    <ul class="person-list">
+                        <li>Arthur de Jesus</li><li>Rafael</li>
+                    </ul>
+                    <div class="group-title">Sapos (2)</div>
+                    <ul class="person-list">
+                        <li>Pedro</li><li>Roger</li>
+                    </ul>
+
+                    <div class="kids-divider">Kids / Infantil</div>
+                    
+                    
+                    <div class="group-title kids-group">Macacos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Murilo</li><li>Charles</li><li>Davizinho</li><li>Uriel</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (1)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Ezequiel</li><li>Jheovana</li><li>Ester</li><li>Wilson</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>25/12</h3>
+                        <span class="sub-date">Sexta-feira &bull; 20h</span>
+                    </div>
+                    <span class="badge">12 + 7 Kids</span>
+                </div>
+                <div class="card-body">
+                    <div class="group-title">Macacos (4)</div>
+                    <ul class="person-list">
+                        <li>Jefferson</li><li>Fabio (Jamal)</li><li>Isaac</li><li>Arthur Cavalcante</li>
+                    </ul>
+                    <div class="group-title">Onças (4)</div>
+                    <ul class="person-list">
+                        <li>Miguel Henrique</li><li>Jhonathan</li><li>Laura</li><li>Flávia</li>
+                    </ul>
+                    <div class="group-title">Tatus (2)</div>
+                    <ul class="person-list">
+                        <li>Marcelo</li><li>Miguel Moreira</li>
+                    </ul>
+                    <div class="group-title">Sapos (2)</div>
+                    <ul class="person-list">
+                        <li>Pedro</li><li>Roger</li>
+                    </ul>
+
+                    <div class="kids-divider">Kids / Infantil</div>
+                    
+                    
+                    <div class="group-title kids-group">Macacos (3)</div>
+                    <ul class="person-list kids-list">
+                        <li>Arthur</li><li>Charles</li><li>Pedrinho</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (1)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (3)</div>
+                    <ul class="person-list kids-list">
+                        <li>Isaque</li><li>Gabriel</li><li>Antonella</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>26/12</h3>
+                        <span class="sub-date">Sábado &bull; 17h e 20h</span>
+                    </div>
+                    <span class="badge">12 + 9/8 Kids</span>
+                </div>
+                <div class="card-body">
+                    <div class="group-title">Macacos (4)</div>
+                    <ul class="person-list">
+                        <li>Miguel</li><li>Ícaro Mateus</li><li>Rogério</li><li>Isaac</li>
+                    </ul>
+                    <div class="group-title">Onças (4)</div>
+                    <ul class="person-list">
+                        <li>Melque</li><li>Miguel Henrique</li><li>Laura</li><li>Flávia</li>
+                    </ul>
+                    <div class="group-title">Tatus (2)</div>
+                    <ul class="person-list">
+                        <li>Arthur de Jesus</li><li>Rafael</li>
+                    </ul>
+                    <div class="group-title">Sapos (2)</div>
+                    <ul class="person-list">
+                        <li>Pedro</li><li>Roger</li>
+                    </ul>
+
+                    <div class="kids-divider">Kids / Infantil</div>
+                    
+                    <div class="kids-session-label">Sessão 17h</div>
+                    <div class="group-title kids-group">Macacos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Murilo</li><li>Charles</li><li>Davizinho</li><li>Pedrinho</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (1)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Ezequiel</li><li>Miguel</li><li>Jheovana</li><li>Ester</li>
+                    </ul>
+                    <div class="kids-session-label">Sessão 20h</div>
+                    <div class="group-title kids-group">Macacos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Murilo</li><li>Charles</li><li>Davizinho</li><li>Pedrinho</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (1)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (3)</div>
+                    <ul class="person-list kids-list">
+                        <li>Isaque</li><li>Jheovana</li><li>Gabriel</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>27/12</h3>
+                        <span class="sub-date">Domingo &bull; 17h e 20h</span>
+                    </div>
+                    <span class="badge">12 + 9/7 Kids</span>
+                </div>
+                <div class="card-body">
+                    <div class="group-title">Macacos (4)</div>
+                    <ul class="person-list">
+                        <li>Vinícius</li><li>Jefferson</li><li>Isaac</li><li>Arthur Cavalcante</li>
+                    </ul>
+                    <div class="group-title">Onças (4)</div>
+                    <ul class="person-list">
+                        <li>Hélio</li><li>Fernando</li><li>Laura</li><li>Flávia</li>
+                    </ul>
+                    <div class="group-title">Tatus (2)</div>
+                    <ul class="person-list">
+                        <li>Marcelo</li><li>Miguel Moreira</li>
+                    </ul>
+                    <div class="group-title">Sapos (2)</div>
+                    <ul class="person-list">
+                        <li>Pedro</li><li>Roger</li>
+                    </ul>
+
+                    <div class="kids-divider">Kids / Infantil</div>
+                    
+                    <div class="kids-session-label">Sessão 17h</div>
+                    <div class="group-title kids-group">Macacos (3)</div>
+                    <ul class="person-list kids-list">
+                        <li>Arthur</li><li>Charles</li><li>Pedrinho</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (2)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li><li>Ana Julia</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (4)</div>
+                    <ul class="person-list kids-list">
+                        <li>Miguel</li><li>Ester</li><li>Wilson</li><li>Antonella</li>
+                    </ul>
+                    <div class="kids-session-label">Sessão 20h</div>
+                    <div class="group-title kids-group">Macacos (3)</div>
+                    <ul class="person-list kids-list">
+                        <li>Murilo</li><li>Charles</li><li>Pedrinho</li>
+                    </ul>
+                    <div class="group-title kids-group">Onças (2)</div>
+                    <ul class="person-list kids-list">
+                        <li>Pietra</li><li>Ana Julia</li>
+                    </ul>
+                    <div class="group-title kids-group">Sapos (2)</div>
+                    <ul class="person-list kids-list">
+                        <li>Ezequiel</li><li>Wilson</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Acroarte. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
